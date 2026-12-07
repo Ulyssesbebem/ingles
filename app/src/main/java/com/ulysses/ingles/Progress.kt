@@ -58,6 +58,10 @@ class Progress(context: Context) {
 
     fun studiedToday(): Boolean = days.contains(LocalDate.now().toString())
 
+    fun markToday() {
+        if (days.add(LocalDate.now().toString())) save()
+    }
+
     private fun save() {
         val o = JSONObject()
         for ((k, s) in stats) o.put(k, JSONArray().put(s.best).put(s.wins).put(s.tries))

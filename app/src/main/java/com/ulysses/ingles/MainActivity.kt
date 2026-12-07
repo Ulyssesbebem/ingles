@@ -88,6 +88,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
+    override fun onRestart() {
+        super.onRestart()
+        if (onHome) showHome()
+    }
+
     override fun onPause() {
         super.onPause()
         stopListening()
@@ -132,6 +137,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(10) }
         )
         add(root, stats, 18)
+
+        add(root, bigButton("📖  Ler histórias", 0xFF8E5CF6.toInt()) {
+            startActivity(Intent(this, ReaderActivity::class.java))
+        }, 18)
 
         val next = Content.categories.firstOrNull { progress.masteredCount(it.phrases) < it.phrases.size }
             ?: Content.categories.first()
